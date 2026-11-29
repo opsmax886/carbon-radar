@@ -108,7 +108,7 @@
     "zero_streak": 0
   },
   "ccgp_keywords": {
-    "consecutive_failures": 70,
+    "consecutive_failures": 71,
     "last_attempt": "2026-11-29",
     "last_success": "2026-11-05",
     "last_count": 83,
