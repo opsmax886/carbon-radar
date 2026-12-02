@@ -94,9 +94,14 @@ def compute_stale_sources(report: list[dict], threshold_days: int) -> list[str]:
     """找出疑似停止更新的源 —— 这是本系统很关键的一个诚实功能。"""
     from datetime import datetime, timedelta
     stale = []
-    limit = (now_cst() - timedelta(days=threshold_days)).strftime("%Y-%m-%d")
     for s in report:
+        # 政策类源更新慢是常态,用各自的阈值,避免误报"停更"
+        _d = s.get("stale_days") or threshold_days
+        limit = (now_cst() - timedelta(days=int(_d))).strftime("%Y-%m-%d")
         if not s.get("enabled"):
+            continue
+        # 手动投稿(微信公众号链接池)没有新链接是正常的,不该报"停更"
+        if s.get("id") == "manual_links":
             continue
         if s.get("consecutive_failures", 0) >= 3:
             stale.append(f"{s['name']}(连续失败{s['consecutive_failures']}次)")
@@ -412,8 +417,27 @@ def main() -> int:
     push_window = int((cfg_sources.get("settings") or {}).get("push_max_age_days", 7) or 0)
     stats["push_window_days"] = push_window
 
+    # ---- 工作日闸门:只在中国的工作日推送 ----
+    # 中国的"工作日"不等于周一到周五:春节/国庆放长假,节前节后又有"周末补班"。
+    # cron 表达式表达不了这个,所以必须在代码里判断。
+    workday_ok = True
+    if (cfg_sources.get("settings") or {}).get("push_workdays_only", True):
+        try:
+            import workday as wd
+            workday_ok = wd.is_workday()
+            if workday_ok:
+                log(f"  今天是工作日({wd.describe()}),正常推送")
+            else:
+                log(f"  今天不是工作日({wd.describe()}),本次不推送 —— 数据仍会更新到看板")
+        except Exception as e:  # noqa: BLE001
+            log(f"  工作日判断失败({str(e)[:60]}),按工作日处理(宁可多推,不可漏推)")
+            workday_ok = True
+    stats["is_workday"] = workday_ok
+
     push_failed = False
-    if not args.no_push:
+    if not args.no_push and not workday_ok:
+        log("已跳过推送(非工作日)")
+    elif not args.no_push:
         log("推送机器人…")
         # 用 pushed.json 而不是 is_fresh 判断"该不该推":
         # is_fresh 只说明"今天第一次见到",一旦落盘就再也推不出去;

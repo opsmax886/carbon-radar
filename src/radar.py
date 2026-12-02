@@ -571,7 +571,10 @@ def collect(cfg_sources: dict, force_all: bool = False) -> tuple[list[dict], lis
             entry["last_error"] = str(e)[:200]
             log(f"  ✗ {src.get('name', sid):<28s} 失败: {str(e)[:80]}")
         report.append({"id": sid, "name": src.get("name", sid), "enabled": bool(src.get("enabled")),
-                       "status": src.get("status", ""), "note": src.get("note", ""), **entry})
+                       "status": src.get("status", ""), "note": src.get("note", ""),
+                       # 每个源可以有自己的"多久没更新算异常"阈值:
+                       # 新闻类 14 天不更新就不正常,但政策类(部委)间隔一个月是常态
+                       "stale_days": src.get("stale_days"), **entry})
 
     save_health(health)
     return rows, report

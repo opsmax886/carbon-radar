@@ -25,6 +25,9 @@ settings:
                                 # 效果:首次运行=推近7天全部内容(回填),
                                 #       之后每天=只推当天真正新出现的(增量)。
                                 # 设为 0 表示不限制(首次会推库里全部内容,不建议)。
+  push_workdays_only: true       # 只在中国的工作日推送
+                                # "工作日"含法定节假日与调休补班判断,
+                                # 非工作日仍会抓取(看板照常更新),只是不发钉钉
   push_heartbeat: true          # 当天无新增时,也推一条"平安消息"
                                 # 否则你无法区分"今天真没标讯"和"系统挂了"
                                 # 改成 false 则完全静默
@@ -141,11 +144,13 @@ sources:
   - id: mee_climate
     name: 生态环境部·应对气候变化司
     kind: policy
+    stale_days: 45          # 政策类源更新间隔长,放宽停更判定
     default_region: 全国
     adapter: html_list
     url: https://www.mee.gov.cn/ywgz/ydqhbh/
     base: https://www.mee.gov.cn/ywgz/ydqhbh/
-    link_filter: '/ywgz/ydqhbh/[a-z]+/\d{6}/t\d{8}_\d+\.s?html'
+    link_filter: 't\d{8}_\d+\.s?html'   # 生态环境部所有文章都是 tYYYYMMDD_ID 形式;
+                                # 放宽到全站,否则 xxgk2018 路径下的方法学/政策文件会被漏掉
     encoding: utf-8
     enabled: true
     status: 实测可用 —— 双碳政策第一手来源,优先级最高
@@ -153,11 +158,12 @@ sources:
   - id: mee_wsq
     name: 生态环境部·温室气体控制
     kind: policy
+    stale_days: 45          # 政策类源更新间隔长,放宽停更判定
     default_region: 全国
     adapter: html_list
     url: https://www.mee.gov.cn/ywgz/ydqhbh/wsqtkz/
     base: https://www.mee.gov.cn/ywgz/ydqhbh/wsqtkz/
-    link_filter: '/ywgz/ydqhbh/wsqtkz/\d{6}/t\d{8}_\d+\.s?html'
+    link_filter: 't\d{8}_\d+\.s?html'
     encoding: utf-8
     enabled: true
     status: 实测可用 —— CCER 方法学发布的主渠道
@@ -165,11 +171,12 @@ sources:
   - id: mee_zbfb
     name: 生态环境部·新闻发布会
     kind: policy
+    stale_days: 45          # 政策类源更新间隔长,放宽停更判定
     default_region: 全国
     adapter: html_list
     url: https://www.mee.gov.cn/ywdt/zbft/
     base: https://www.mee.gov.cn/ywdt/zbft/
-    link_filter: '/ywdt/zbft/\d{6}/t\d{8}_\d+\.s?html'
+    link_filter: 't\d{8}_\d+\.s?html'
     encoding: utf-8
     enabled: true
     status: 实测可用
@@ -177,6 +184,7 @@ sources:
   - id: gov_policy
     name: 中国政府网·政策
     kind: policy
+    stale_days: 45          # 政策类源更新间隔长,放宽停更判定
     default_region: 全国
     adapter: html_list
     url: https://www.gov.cn/zhengce/
@@ -189,6 +197,7 @@ sources:
   - id: ndrc
     name: 国家发展改革委
     kind: policy
+    stale_days: 45          # 政策类源更新间隔长,放宽停更判定
     default_region: 全国
     adapter: html_list
     url: https://www.ndrc.gov.cn/xwdt/
@@ -218,6 +227,7 @@ sources:
     name: 中国金融学会绿色金融专业委员会
     kind: news
     max_items: 30
+    stale_days: 45          # 政策类源更新间隔长,放宽停更判定
     default_region: 全国
     adapter: html_list
     url: http://www.greenfinance.org.cn/
@@ -258,11 +268,12 @@ sources:
   - id: mee_methodology
     name: 生态环境部·方法学与标准
     kind: methodology
+    stale_days: 45          # 政策类源更新间隔长,放宽停更判定
     default_region: 全国
     adapter: html_list
     url: https://www.mee.gov.cn/ywgz/ydqhbh/wsqtkz/
     base: https://www.mee.gov.cn/ywgz/ydqhbh/wsqtkz/
-    link_filter: '/ywgz/ydqhbh/wsqtkz/\d{6}/t\d{8}_\d+\.s?html'
+    link_filter: 't\d{8}_\d+\.s?html'
     encoding: utf-8
     enabled: true
     status: 实测可用 —— 与 mee_wsq 同源,但单独归类到"方法学"标签,便于你只盯方法学更新
@@ -636,3 +647,159 @@ sources:
     auth_required: true
     status: ⚠️ 占位配置 —— 需照官方文档填写 url 与字段名后才能启用
     note: 认证密钥放 Secrets 里的 WOYAOBID_API_KEY
+
+  # ==========================================================
+  # 八、省级生态环境厅 · 公告公示(碳核查/清单编制项目的真实采购方)
+  # ----------------------------------------------------------
+  # 为什么加这一类:碳核查、温室气体清单编制、碳足迹核算这些项目,
+  # 很多是省级生态环境厅自己采购的,不一定都进政府采购网的搜索。
+  # 江苏这个栏目已实测:35 条真实采购公告(成交结果、竞争性磋商)。
+  # ==========================================================
+  - id: sthjt_jiangsu
+    name: 江苏生态环境厅·公告公示
+    kind: tender
+    adapter: html_list
+    url: http://sthjt.jiangsu.gov.cn/col/col83844/index.html
+    base: http://sthjt.jiangsu.gov.cn/
+    link_filter: '/art/\d{4}/\d{1,2}/\d{1,2}/art_83844_\d+\.html'
+    encoding: utf-8
+    max_items: 40
+    default_region: 江苏
+    enabled: true
+    status: ✅ 实测可用 —— 含成交结果公告、竞争性磋商公告等真实采购信息
+    note: 生态环境类技术服务采购,与碳核查/清单编制业务高度对口
+
+  # ==========================================================
+  # 九、政采网静态列表页(候选)—— 绕开被封的 search 子域
+  # ----------------------------------------------------------
+  # 背景:search.ccgp.gov.cn 从 2026-11-05 起对 GitHub Actions 的 IP 段
+  # 返回"您的访问过于频繁"拦截页,连续失败 79 次。
+  # 但【主站的静态列表页】是另一套入口,可能没被封 —— 需云端探测确认。
+  # ==========================================================
+  - id: ccgp_central_gkzb
+    name: 中国政府采购网·中央公开招标
+    kind: tender
+    adapter: html_list
+    url: https://www.ccgp.gov.cn/cggg/zygg/gkzb/
+    base: https://www.ccgp.gov.cn/
+    link_filter: 'cggg/.*t\d{8}_\d+\.htm'
+    encoding: utf-8
+    max_items: 60
+    default_region: 全国
+    enabled: false
+    status: 候选 —— 待云端探测(绕开被封的 search 子域)
+    note: 若可用,可恢复全国标讯覆盖
+
+  - id: ccgp_local_gkzb
+    name: 中国政府采购网·地方公开招标
+    kind: tender
+    adapter: html_list
+    url: https://www.ccgp.gov.cn/cggg/dfgg/gkzb/
+    base: https://www.ccgp.gov.cn/
+    link_filter: 'cggg/.*t\d{8}_\d+\.htm'
+    encoding: utf-8
+    max_items: 60
+    default_region: 全国
+    enabled: false
+    status: 候选 —— 待云端探测
+    note: 地方公开招标公告,覆盖各省
+
+  # ---- 省级政采网(候选) ----
+  - id: ccgp_js_home
+    name: 江苏政府采购网
+    kind: tender
+    adapter: html_list
+    url: http://www.ccgp-jiangsu.gov.cn/
+    base: http://www.ccgp-jiangsu.gov.cn/
+    link_filter: '/jiangsu/js_cggg/'
+    encoding: utf-8
+    max_items: 40
+    default_region: 江苏
+    enabled: false
+    status: 候选 —— 首页含 39 条采购类链接,待云端探测
+    note: 详情页形如 /jiangsu/js_cggg/details.html?gglb=gkzb&ggid=...
+
+  - id: ccgp_xizang
+    name: 西藏政府采购网·采购公告
+    kind: tender
+    adapter: html_list
+    url: http://www.ccgp-xizang.gov.cn/freecms/site/xizang/xzcggg/index.html
+    base: http://www.ccgp-xizang.gov.cn/
+    link_filter: '/freecms/site/xizang/xzcggg/info/'
+    encoding: utf-8
+    max_items: 40
+    default_region: 西藏
+    enabled: false
+    status: 候选 —— 待云端探测
+    note: freecms 站点,列表页结构稳定
+
+  - id: ccgp_tianjin
+    name: 天津政府采购网
+    kind: tender
+    adapter: html_list
+    url: http://www.ccgp-tianjin.gov.cn/
+    base: http://www.ccgp-tianjin.gov.cn/
+    link_filter: '/viewer.do'
+    encoding: utf-8
+    max_items: 40
+    default_region: 天津
+    enabled: false
+    status: 候选 —— 首页 155 条采购类链接,但混有培训通知,需再筛
+    note: 详情页形如 /viewer.do?id=N&ver=2
+
+  # ---- 其他省生态环境厅公示公告(候选) ----
+  - id: sthjt_sichuan
+    name: 四川生态环境厅·公示公告
+    kind: tender
+    adapter: html_list
+    url: http://sthjt.sc.gov.cn/sthjt/c103938/zclist_z.shtml
+    base: http://sthjt.sc.gov.cn/
+    link_filter: ''
+    encoding: utf-8
+    max_items: 40
+    default_region: 四川
+    enabled: false
+    status: 候选 —— 待云端探测(本地实测该栏目以监管通知为主)
+    note: 若采购公告少,可关闭
+
+  - id: sthjt_guangdong
+    name: 广东生态环境厅·公示公告
+    kind: tender
+    adapter: html_list
+    url: https://gdee.gd.gov.cn/gsgg/index.html
+    base: https://gdee.gd.gov.cn/
+    link_filter: ''
+    encoding: utf-8
+    max_items: 40
+    default_region: 广东
+    enabled: false
+    status: 候选 —— 待云端探测
+    note: 首页曾检出 2 条采购类链接
+
+  - id: sthjt_fujian
+    name: 福建生态环境厅·公告公示
+    kind: tender
+    adapter: html_list
+    url: http://sthjt.fujian.gov.cn/zwgk/gsgg/
+    base: http://sthjt.fujian.gov.cn/
+    link_filter: ''
+    encoding: utf-8
+    max_items: 40
+    default_region: 福建
+    enabled: false
+    status: 候选 —— 待云端探测
+    note: ''
+
+  - id: sthjt_jiangxi
+    name: 江西生态环境厅·公示公告
+    kind: tender
+    adapter: html_list
+    url: http://sthjt.jiangxi.gov.cn/jxssthjt/col/col42145/index.html
+    base: http://sthjt.jiangxi.gov.cn/
+    link_filter: ''
+    encoding: utf-8
+    max_items: 40
+    default_region: 江西
+    enabled: false
+    status: 候选 —— 待云端探测
+    note: ''
