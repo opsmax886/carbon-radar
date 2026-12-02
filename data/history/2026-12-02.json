@@ -14,8 +14,8 @@
    "track_label": "CCER / 自愿减排项目",
    "matched": [
     "温室气体自愿减排",
-    "自愿减排",
     "CCER",
+    "自愿减排",
     "减排项目",
     "方法学",
     "碳汇"
@@ -115,8 +115,8 @@
    "track_label": "CCER / 自愿减排项目",
    "matched": [
     "温室气体自愿减排",
-    "自愿减排",
     "CCER",
+    "自愿减排",
     "减排项目",
     "方法学"
    ],
@@ -149,8 +149,8 @@
    "track_label": "CCER / 自愿减排项目",
    "matched": [
     "温室气体自愿减排",
-    "自愿减排",
     "CCER",
+    "自愿减排",
     "减排项目",
     "方法学",
     "碳汇"
@@ -309,8 +309,8 @@
    "track_label": "碳市场 / 碳交易",
    "matched": [
     "全国碳市场",
-    "碳市场",
-    "碳配额"
+    "碳配额",
+    "碳市场"
    ],
    "signals": [],
    "region": "全国",
@@ -374,7 +374,7 @@
    ],
    "region": "全国",
    "locality": "",
-   "category": "news",
+   "category": "tender",
    "also_on": [],
    "summary": "采购预算267.68万元！中国土地利用、土地利用变化和林业国家温室气体清单编制",
    "match": 70,
@@ -413,62 +413,6 @@
    "is_new": true,
    "is_fresh": false,
    "first_seen": "2026-12-02"
-  },
-  {
-   "title": "上海两部门出台绿色金融18项举措：鼓励创新碳保险，探索绿色信贷风险分担机",
-   "url": "http://www.tanpaifang.com/tanjinrong/2026/1119/122329.html",
-   "date": "2026-11-19",
-   "source_id": "tanpaifang_tanjinrong",
-   "source_name": "碳排放交易网·碳金融",
-   "kind": "tender",
-   "source_status": "实测可用",
-   "score": 50,
-   "track": "green_finance",
-   "track_label": "绿色金融 / ESG",
-   "matched": [
-    "绿色信贷",
-    "绿色金融"
-   ],
-   "signals": [],
-   "region": "上海",
-   "locality": "",
-   "category": "news",
-   "also_on": [],
-   "summary": "上海两部门出台绿色金融18项举措：鼓励创新碳保险，探索绿色信贷风险分担机",
-   "match": 50,
-   "reason": "绿色金融 / ESG",
-   "ai": false,
-   "is_new": false,
-   "is_fresh": false,
-   "first_seen": "2026-11-19"
-  },
-  {
-   "title": "两部门：鼓励和支持银行保险机构参与上海碳市场、全国碳市场建设 稳妥有序",
-   "url": "http://www.tanpaifang.com/tanjinrong/2026/1119/122320.html",
-   "date": "2026-11-19",
-   "source_id": "tanpaifang_tanjinrong",
-   "source_name": "碳排放交易网·碳金融",
-   "kind": "tender",
-   "source_status": "实测可用",
-   "score": 50,
-   "track": "carbon_market",
-   "track_label": "碳市场 / 碳交易",
-   "matched": [
-    "全国碳市场",
-    "碳市场"
-   ],
-   "signals": [],
-   "region": "上海",
-   "locality": "",
-   "category": "news",
-   "also_on": [],
-   "summary": "两部门：鼓励和支持银行保险机构参与上海碳市场、全国碳市场建设 稳妥有序",
-   "match": 50,
-   "reason": "碳市场 / 碳交易",
-   "ai": false,
-   "is_new": false,
-   "is_fresh": false,
-   "first_seen": "2026-11-19"
   },
   {
    "title": "“金融支持零碳园区发展研讨会”在京成功召开...",
@@ -759,60 +703,6 @@
    "first_seen": "2026-09-22"
   },
   {
-   "title": "碳挂钩贷款密集落地 绿色金融从“贴标”走向“定价”",
-   "url": "http://www.tanpaifang.com/tanjinrong/2026/1128/122551.html",
-   "date": "2026-11-28",
-   "source_id": "tanpaifang_tanjinrong",
-   "source_name": "碳排放交易网·碳金融",
-   "kind": "tender",
-   "source_status": "实测可用",
-   "score": 25,
-   "track": "green_finance",
-   "track_label": "绿色金融 / ESG",
-   "matched": [
-    "绿色金融"
-   ],
-   "signals": [],
-   "region": "未分类",
-   "locality": "",
-   "category": "news",
-   "also_on": [],
-   "summary": "碳挂钩贷款密集落地 绿色金融从“贴标”走向“定价”",
-   "match": 25,
-   "reason": "绿色金融 / ESG",
-   "ai": false,
-   "is_new": true,
-   "is_fresh": false,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "title": "唤醒“沉睡”碳普惠 深圳首单碳普惠质押融资业务落地——兴业银行深圳分行",
-   "url": "http://www.tanpaifang.com/tanjinrong/2026/1126/122525.html",
-   "date": "2026-11-26",
-   "source_id": "tanpaifang_tanjinrong",
-   "source_name": "碳排放交易网·碳金融",
-   "kind": "tender",
-   "source_status": "实测可用",
-   "score": 25,
-   "track": "ccer",
-   "track_label": "CCER / 自愿减排项目",
-   "matched": [
-    "碳普惠"
-   ],
-   "signals": [],
-   "region": "广东",
-   "locality": "",
-   "category": "news",
-   "also_on": [],
-   "summary": "唤醒“沉睡”碳普惠 深圳首单碳普惠质押融资业务落地——兴业银行深圳分行",
-   "match": 25,
-   "reason": "CCER / 自愿减排项目",
-   "ai": false,
-   "is_new": false,
-   "is_fresh": false,
-   "first_seen": "2026-11-26"
-  },
-  {
    "title": "英国与欧盟碳市场谈妥“互通”：合并市场还要走完法律程序",
    "url": "http://www.tanpaifang.com/tanjiaoyi/2026/1124/122463.html",
    "date": "2026-11-24",
@@ -861,33 +751,6 @@
    "summary": "【碳市场行情周报】2026.11.16-2026.11.20碳市场行情周报",
    "match": 25,
    "reason": "碳市场 / 碳交易",
-   "ai": false,
-   "is_new": false,
-   "is_fresh": false,
-   "first_seen": "2026-11-24"
-  },
-  {
-   "title": "全市首笔！青岛银行“绿色碳迹贷”落地 以碳足迹定价赋能制造业低碳转型",
-   "url": "http://www.tanpaifang.com/tanjinrong/2026/1124/122449.html",
-   "date": "2026-11-24",
-   "source_id": "tanpaifang_tanjinrong",
-   "source_name": "碳排放交易网·碳金融",
-   "kind": "tender",
-   "source_status": "实测可用",
-   "score": 25,
-   "track": "carbon_footprint",
-   "track_label": "碳足迹 / 碳标签",
-   "matched": [
-    "碳足迹"
-   ],
-   "signals": [],
-   "region": "山东",
-   "locality": "",
-   "category": "news",
-   "also_on": [],
-   "summary": "全市首笔！青岛银行“绿色碳迹贷”落地 以碳足迹定价赋能制造业低碳转型",
-   "match": 25,
-   "reason": "碳足迹 / 碳标签",
    "ai": false,
    "is_new": false,
    "is_fresh": false,
@@ -975,33 +838,6 @@
    "first_seen": "2026-11-23"
   },
   {
-   "title": "广东首笔钢铁行业“转型金融+循环经济”挂钩贷款落地清远 利率随“绿”动",
-   "url": "http://www.tanpaifang.com/tanjinrong/2026/1122/122382.html",
-   "date": "2026-11-22",
-   "source_id": "tanpaifang_tanjinrong",
-   "source_name": "碳排放交易网·碳金融",
-   "kind": "tender",
-   "source_status": "实测可用",
-   "score": 25,
-   "track": "green_finance",
-   "track_label": "绿色金融 / ESG",
-   "matched": [
-    "转型金融"
-   ],
-   "signals": [],
-   "region": "广东",
-   "locality": "",
-   "category": "news",
-   "also_on": [],
-   "summary": "广东首笔钢铁行业“转型金融+循环经济”挂钩贷款落地清远 利率随“绿”动",
-   "match": 25,
-   "reason": "绿色金融 / ESG",
-   "ai": false,
-   "is_new": false,
-   "is_fresh": false,
-   "first_seen": "2026-11-20"
-  },
-  {
    "title": "碳排放权交易市场开放联盟通过《COP31宣",
    "url": "http://www.tanpaifang.com/tanjiaoyi/2026/1118/122307.html",
    "date": "2026-11-18",
@@ -1027,33 +863,6 @@
    "is_new": false,
    "is_fresh": false,
    "first_seen": "2026-11-25"
-  },
-  {
-   "title": "湖北深入谋划绿色金融创新发展等工作 加快探索循环经济和传统高碳行业转型",
-   "url": "http://www.tanpaifang.com/tanjinrong/2026/1113/122241.html",
-   "date": "2026-11-13",
-   "source_id": "tanpaifang_tanjinrong",
-   "source_name": "碳排放交易网·碳金融",
-   "kind": "tender",
-   "source_status": "实测可用",
-   "score": 25,
-   "track": "green_finance",
-   "track_label": "绿色金融 / ESG",
-   "matched": [
-    "绿色金融"
-   ],
-   "signals": [],
-   "region": "湖北",
-   "locality": "",
-   "category": "news",
-   "also_on": [],
-   "summary": "湖北深入谋划绿色金融创新发展等工作 加快探索循环经济和传统高碳行业转型",
-   "match": 25,
-   "reason": "绿色金融 / ESG",
-   "ai": false,
-   "is_new": false,
-   "is_fresh": false,
-   "first_seen": "2026-11-16"
   },
   {
    "title": "【主要碳市场周度涨跌幅数据对照】一周",
@@ -1245,7 +1054,7 @@
    "reason": "碳市场 / 碳交易",
    "ai": false,
    "is_new": true,
-   "is_fresh": true,
+   "is_fresh": false,
    "first_seen": "2026-12-02"
   },
   {
@@ -1574,5 +1383,5 @@
    "first_seen": "2026-12-02"
   }
  ],
- "generated_at": "2026-12-02T17:22:03.698311+08:00"
+ "generated_at": "2026-12-02T17:52:53.699884+08:00"
 }

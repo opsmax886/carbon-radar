@@ -175,9 +175,10 @@ def push_all(items: list[dict], date_str: str, stats: dict, site_url: str = "") 
     title, md = build_markdown(items, date_str, stats, site_url)
     channels = ("DINGTALK_WEBHOOK", "WECOM_WEBHOOK", "FEISHU_WEBHOOK")
     if not any(os.environ.get(k) for k in channels):
-        # 一个渠道都没配置 = 用户选择不推送,不算失败(本地调试时就是这样)
+        # 返回 None 而不是 True:一个渠道都没配置时,这些条目其实一条都没发出去,
+        # 上层不能把它们记成"已推送",否则下次就再也不会补推了。
         push_dingtalk(title, md)
-        return True
+        return None
     results = [push_dingtalk(title, md), push_wecom(title, md), push_feishu(title, md)]
     ok = any(results)
     if not ok:
@@ -209,9 +210,8 @@ def push_heartbeat(date_str: str, stats: dict, site_url: str = "") -> bool:
     md = "\n".join(lines)
     channels = ("DINGTALK_WEBHOOK", "WECOM_WEBHOOK", "FEISHU_WEBHOOK")
     if not any(os.environ.get(k) for k in channels):
-        # 一个渠道都没配置 = 用户选择不推送,不算失败(本地调试就是这样)
         push_dingtalk(title, md)
-        return True
+        return None
     results = [push_dingtalk(title, md), push_wecom(title, md), push_feishu(title, md)]
     if not any(results):
         print("  ✗ 所有推送渠道都失败了 —— 请检查 webhook / 加签密钥是否失效")

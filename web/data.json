@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02 17:22",
+ "generated_at": "2026-12-02 17:52",
  "today": "2026-12-02",
  "days": [
   {
@@ -54,7 +54,7 @@
      "reason": "碳核查 / 温室气体排放核查",
      "match": 70,
      "score": 70,
-     "category": "news",
+     "category": "tender",
      "kind": "tender",
      "region": "全国",
      "track": "carbon_verification",
@@ -150,26 +150,6 @@
      "source_name": "中国金融学会绿色金融专业委员会"
     },
     {
-     "title": "碳挂钩贷款密集落地 绿色金融从“贴标”走向“定价”",
-     "url": "http://www.tanpaifang.com/tanjinrong/2026/1128/122551.html",
-     "date": "2026-11-28",
-     "summary": "碳挂钩贷款密集落地 绿色金融从“贴标”走向“定价”",
-     "reason": "绿色金融 / ESG",
-     "match": 25,
-     "score": 25,
-     "category": "news",
-     "kind": "tender",
-     "region": "未分类",
-     "track": "green_finance",
-     "track_label": "绿色金融 / ESG",
-     "matched": [
-      "绿色金融"
-     ],
-     "is_new": true,
-     "source_id": "tanpaifang_tanjinrong",
-     "source_name": "碳排放交易网·碳金融"
-    },
-    {
      "title": "新中港：出售碳排放配额结余量11.71万吨 交易总金额1024.26万元",
      "url": "http://www.tanpaifang.com/tanjiaoyi/2026/1127/122548.html",
      "date": "2026-11-27",
@@ -193,9 +173,9 @@
      "title": "唤醒“沉睡”碳普惠 深圳首单碳普惠质押融资业务落地——兴业银行深圳分行",
      "url": "http://www.tanpaifang.com/tanjinrong/2026/1126/122525.html",
      "date": "2026-11-26",
-     "summary": "唤醒“沉睡”碳普惠 深圳首单碳普惠质押融资业务落地——兴业银行深圳分行",
-     "reason": "CCER / 自愿减排项目",
-     "match": 25,
+     "summary": "兴业银行深圳分行落地深圳首单碳普惠质押融资业务",
+     "reason": "绿色金融创新案例，有参考价值但无直接商机",
+     "match": 60,
      "score": 25,
      "category": "news",
      "kind": "tender",
@@ -253,9 +233,9 @@
      "title": "全市首笔！青岛银行“绿色碳迹贷”落地 以碳足迹定价赋能制造业低碳转型",
      "url": "http://www.tanpaifang.com/tanjinrong/2026/1124/122449.html",
      "date": "2026-11-24",
-     "summary": "全市首笔！青岛银行“绿色碳迹贷”落地 以碳足迹定价赋能制造业低碳转型",
-     "reason": "碳足迹 / 碳标签",
-     "match": 25,
+     "summary": "青岛银行落地全市首笔绿色碳迹贷，以碳足迹定价",
+     "reason": "碳足迹应用案例，可作业务参考",
+     "match": 65,
      "score": 25,
      "category": "news",
      "kind": "tender",
@@ -353,9 +333,9 @@
      "title": "广东首笔钢铁行业“转型金融+循环经济”挂钩贷款落地清远 利率随“绿”动",
      "url": "http://www.tanpaifang.com/tanjinrong/2026/1122/122382.html",
      "date": "2026-11-22",
-     "summary": "广东首笔钢铁行业“转型金融+循环经济”挂钩贷款落地清远 利率随“绿”动",
-     "reason": "绿色金融 / ESG",
-     "match": 25,
+     "summary": "广东首笔钢铁行业转型金融挂钩贷款落地清远",
+     "reason": "转型金融案例，有参考价值",
+     "match": 60,
      "score": 25,
      "category": "news",
      "kind": "tender",
@@ -413,9 +393,9 @@
      "title": "上海两部门出台绿色金融18项举措：鼓励创新碳保险，探索绿色信贷风险分担机",
      "url": "http://www.tanpaifang.com/tanjinrong/2026/1119/122329.html",
      "date": "2026-11-19",
-     "summary": "上海两部门出台绿色金融18项举措：鼓励创新碳保险，探索绿色信贷风险分担机",
-     "reason": "绿色金融 / ESG",
-     "match": 50,
+     "summary": "上海出台绿色金融18项举措,鼓励碳保险创新",
+     "reason": "绿色金融政策,有参考价值",
+     "match": 65,
      "score": 50,
      "category": "news",
      "kind": "tender",
@@ -423,8 +403,8 @@
      "track": "green_finance",
      "track_label": "绿色金融 / ESG",
      "matched": [
-      "绿色信贷",
-      "绿色金融"
+      "绿色金融",
+      "绿色信贷"
      ],
      "is_new": false,
      "source_id": "tanpaifang_tanjinrong",
@@ -434,9 +414,9 @@
      "title": "两部门：鼓励和支持银行保险机构参与上海碳市场、全国碳市场建设 稳妥有序",
      "url": "http://www.tanpaifang.com/tanjinrong/2026/1119/122320.html",
      "date": "2026-11-19",
-     "summary": "两部门：鼓励和支持银行保险机构参与上海碳市场、全国碳市场建设 稳妥有序",
-     "reason": "碳市场 / 碳交易",
-     "match": 50,
+     "summary": "两部门鼓励银行保险机构参与全国及上海碳市场",
+     "reason": "碳金融政策导向,间接相关",
+     "match": 60,
      "score": 50,
      "category": "news",
      "kind": "tender",
@@ -475,9 +455,9 @@
      "title": "湖北深入谋划绿色金融创新发展等工作 加快探索循环经济和传统高碳行业转型",
      "url": "http://www.tanpaifang.com/tanjinrong/2026/1113/122241.html",
      "date": "2026-11-13",
-     "summary": "湖北深入谋划绿色金融创新发展等工作 加快探索循环经济和传统高碳行业转型",
-     "reason": "绿色金融 / ESG",
-     "match": 25,
+     "summary": "湖北谋划绿色金融创新，探索高碳行业转型",
+     "reason": "地方政策动态，有参考价值但无直接商机",
+     "match": 55,
      "score": 25,
      "category": "news",
      "kind": "tender",
@@ -589,8 +569,8 @@
      "track_label": "CCER / 自愿减排项目",
      "matched": [
       "温室气体自愿减排",
-      "自愿减排",
       "CCER",
+      "自愿减排",
       "减排项目",
       "方法学",
       "碳汇"
@@ -733,8 +713,8 @@
      "track_label": "CCER / 自愿减排项目",
      "matched": [
       "温室气体自愿减排",
-      "自愿减排",
       "CCER",
+      "自愿减排",
       "减排项目",
       "方法学"
      ],
@@ -761,8 +741,8 @@
      "track_label": "CCER / 自愿减排项目",
      "matched": [
       "温室气体自愿减排",
-      "自愿减排",
       "CCER",
+      "自愿减排",
       "减排项目",
       "方法学",
       "碳汇"
@@ -947,8 +927,8 @@
      "track_label": "碳市场 / 碳交易",
      "matched": [
       "全国碳市场",
-      "碳市场",
-      "碳配额"
+      "碳配额",
+      "碳市场"
      ],
      "is_new": false,
      "source_id": "tanpaifang_tanjiaoyi",
@@ -2550,11 +2530,11 @@
    "status": "实测可用",
    "note": "",
    "stale_days": null,
-   "consecutive_failures": 0,
+   "consecutive_failures": 1,
    "last_attempt": "2026-12-02",
    "last_success": "2026-12-02",
    "last_count": 16,
-   "last_error": null,
+   "last_error": "请求失败: HTTP Error 502: Bad Gateway",
    "newest_item_date": "2026-12-02",
    "zero_streak": 0
   },
@@ -2565,7 +2545,7 @@
    "status": "✅ 实测云端可访问(探测到 21 条/20 条招标)—— 全国覆盖,一次覆盖所有省份",
    "note": "之前误判为\"反爬不可用\",实测是本地 IP 的问题;云端正常。为降低被封风险已放慢到 6 秒/请求",
    "stale_days": null,
-   "consecutive_failures": 82,
+   "consecutive_failures": 85,
    "last_attempt": "2026-12-02",
    "last_success": "2026-11-05",
    "last_count": 83,
@@ -2630,7 +2610,7 @@
    "last_success": "2026-12-02",
    "last_count": 19,
    "last_error": null,
-   "newest_item_date": "2026-11-30",
+   "newest_item_date": "2026-12-02",
    "zero_streak": 0
   },
   {
@@ -2700,7 +2680,7 @@
    "status": "候选源 —— 待云端探测确认可用性",
    "note": "探测通过后,把 enabled 改成 true,并补上精确的 link_filter",
    "stale_days": null,
-   "consecutive_failures": 3,
+   "consecutive_failures": 6,
    "last_attempt": "2026-12-02",
    "last_error": "请求失败: HTTP Error 502: Bad Gateway",
    "last_success": "2026-12-02",
@@ -2725,21 +2705,21 @@
   }
  ],
  "stats": {
-  "today_total": 55,
-  "new": 1,
-  "raw_count": 277,
-  "dropped_count": 118,
-  "total": 55,
+  "today_total": 48,
+  "new": 0,
+  "raw_count": 261,
+  "dropped_count": 117,
+  "total": 48,
   "stale_sources": [
-   "中国政府采购网(按碳类关键词)(连续失败82次)",
-   "北京政府采购网(连续失败3次)"
+   "中国政府采购网(按碳类关键词)(连续失败85次)",
+   "北京政府采购网(连续失败6次)"
   ],
-  "sources_ok": 13,
+  "sources_ok": 12,
   "ai_enabled": false,
   "ai_ok": 0,
   "ai_failed": 0,
-  "tenders": 4,
+  "tenders": 5,
   "policies": 11,
-  "news": 40
+  "news": 32
  }
 }

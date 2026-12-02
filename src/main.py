@@ -307,6 +307,8 @@ def main() -> int:
     ap.add_argument("--all-sources", action="store_true", help="包含已禁用的源")
     ap.add_argument("--limit", type=int, default=200, help="每日最多输出条数")
     ap.add_argument("--min-score", type=int, default=15, help="低于此分不输出")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="只打印将要推送的钉钉消息,不真的发送、也不记录已推送")
     ap.add_argument("--probe", action="store_true",
                     help="源探测模式:测试所有源(含已关闭候选)的可用性,不发正常推送")
     args = ap.parse_args()
@@ -458,7 +460,19 @@ def main() -> int:
         # 头部要显示"本条消息包含多少条",而不是"今天新发现多少条" ——
         # 两者在窗口过滤后会不一致(比如新发现 96 条、窗口内只有 43 条)
         stats["push_count"] = len(push_items)
-        if push_items:
+        if args.dry_run:
+            # 只预览:把钉钉消息原文打出来,不发、不记录
+            if push_items:
+                _t, _md = notify_mod.build_markdown(push_items, today, stats, site_url())
+                print("\n" + "=" * 72)
+                print("[DRY-RUN] 将要推送的钉钉消息(共 %d 条)" % len(push_items))
+                print("=" * 72)
+                print(_md)
+                print("=" * 72 + "\n")
+            else:
+                log("  [DRY-RUN] 本次窗口内没有需要推送的条目")
+            ok, push_items = None, []
+        elif push_items:
             ok = notify_mod.push_all(push_items, today, stats, site_url())
         elif (cfg_sources.get("settings") or {}).get("push_heartbeat", True):
             # 没有新增也要报个平安 —— 否则你无法区分"今天真没标讯"和"系统挂了"。
@@ -473,7 +487,9 @@ def main() -> int:
             ok, push_items = True, []
             log("今日无新增,按配置不推送")
 
-        if ok and push_items:
+        if ok is None:
+            log("  未配置推送渠道,本次不记录「已推送」(下次仍会推送这些内容)")
+        elif ok and push_items:
             for i in push_items:
                 pushed[item_key(i["title"])] = today
             _pcut = (now_cst() - _td(days=180)).strftime("%Y-%m-%d")
