@@ -32,7 +32,7 @@
     "last_success": "2026-12-21",
     "last_count": 44,
     "last_error": null,
-    "newest_item_date": "2026-12-18",
+    "newest_item_date": "2026-12-21",
     "zero_streak": 0
   },
   "mee_wsq": {
@@ -41,7 +41,7 @@
     "last_success": "2026-12-21",
     "last_count": 15,
     "last_error": null,
-    "newest_item_date": "2026-12-18",
+    "newest_item_date": "2026-12-21",
     "zero_streak": 0
   },
   "mee_zbfb": {
@@ -68,7 +68,7 @@
     "last_success": "2026-12-21",
     "last_count": 25,
     "last_error": null,
-    "newest_item_date": "2026-12-18",
+    "newest_item_date": "2026-12-21",
     "zero_streak": 0
   },
   "greenfinance": {
@@ -86,7 +86,7 @@
     "last_success": "2026-12-21",
     "last_count": 25,
     "last_error": null,
-    "newest_item_date": "2026-12-18",
+    "newest_item_date": "2026-12-21",
     "zero_streak": 0
   },
   "mee_methodology": {
@@ -95,7 +95,7 @@
     "last_success": "2026-12-21",
     "last_count": 15,
     "last_error": null,
-    "newest_item_date": "2026-12-18",
+    "newest_item_date": "2026-12-21",
     "zero_streak": 0
   },
   "manual_links": {
@@ -108,7 +108,7 @@
     "zero_streak": 0
   },
   "ccgp_keywords": {
-    "consecutive_failures": 121,
+    "consecutive_failures": 122,
     "last_attempt": "2026-12-21",
     "last_success": "2026-11-05",
     "last_count": 83,
